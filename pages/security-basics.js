@@ -3,7 +3,7 @@ Guide.page({
   idea: 'Keep what strangers send you as data, and never let it become code.',
 
   walk: {
-    intro: 'A stranger posts the comment `<img src=x onerror=steal()>`. Follow it from the request to another reader\'s screen.',
+    intro: 'A stranger posts the comment `<img src=x onerror=steal()>`. There is no picture called x, so a browser that treats this as HTML fails to load it and runs `steal()` as if your own site had written it. Follow the comment from the request to another reader\'s screen.',
     code: `
 app.use((req, res, next) => {
   const nonce = randomBytes(16).toString('base64');
@@ -36,7 +36,7 @@ const Comment = ({ body }) => <p>{body}</p>;`,
       { title: 'Keep values out of the SQL', text: 'The query has gaps, `$1` and `$2`, and the values travel separately. Whatever the comment says, the database never reads it as part of the command.', lines: [17, 18, 19, 20], state: [['Query', 'fixed', 'ok'], ['Values', 'sent apart', 'ok']] },
       { title: 'Trust the session, not the body', text: 'The author comes from the session. If it came from `req.body`, anyone could post as anyone.', lines: [19], state: [['user_id from', 'session', 'ok']] },
       { title: 'Show it as text', text: 'React escapes `{body}`, so the reader sees the characters `<img` and the browser makes no image. The comment was stored exactly as written. Escaping belongs here, where it is shown.', lines: [25], state: [['Reader sees', 'odd-looking text', 'person'], ['Code run', 'none', 'ok']] },
-      { title: 'Plan for a mistake', text: 'One day someone will forget to escape. This header tells the browser to run only scripts that carry this page load\'s random `nonce`, so an injected `onerror` is refused. It is a second lock, and the first still matters.', lines: [2, 5, 6, 7], state: [['Nonce', 'new per page'], ['Injected script', 'refused', 'ok']] },
+      { title: 'Plan for a mistake', text: 'One day someone will forget to escape. This header lets only scripts with this page load\'s random `nonce` run, so an injected `onerror` is refused. The last two rules block old plugins and stop a comment from redirecting your links. It is a second lock. The first still matters.', lines: [2, 5, 6, 7], state: [['Nonce', 'new per page'], ['Injected script', 'refused', 'ok']] },
     ],
   },
 

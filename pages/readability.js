@@ -3,7 +3,7 @@ Guide.page({
   idea: 'Write code so the next person can tell what it does without working it out.',
 
   walk: {
-    intro: 'This function prices an order. All amounts are in cents. Read it the way a new teammate would, with a real order: two books at `1600` each, bought by a member.',
+    intro: 'This function prices an order. All amounts are in cents. Read it the way a new teammate would, with a real order: one title at `1600`, two copies, bought by a member.',
     code: `
 const FREE_DELIVERY_FROM = 3000;
 const DELIVERY_FEE = 499;

@@ -42,7 +42,7 @@ export async function deleteCommentById(commentId) {
 
   lab: {
     title: 'Search a codebase before and after one convention',
-    intro: 'You are about to change how one job works, so you need every place that does it. Both sides hold the same code. Only the names differ. Search, and see what each side misses.',
+    intro: 'You are about to change how one job works, so you need every place that does it. Both sides hold the same code. Only the names differ. Search, then ignore upper and lower case, and see what each side still misses.',
     mount(root, ui) {
       // "@" marks the call that does the job. Lines without it do something else.
       const jobs = {

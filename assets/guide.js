@@ -152,6 +152,10 @@
     try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch { /* private mode: progress lasts for this visit */ }
     drawSide();
   }
+  const score = (id) => {
+    const total = pages[id] ? pages[id].quiz.length : 3;
+    return progress[id].quiz === total ? 'Done' : `${progress[id].quiz} of ${total}`;
+  };
   const isDone = (id) => progress[id] && progress[id].quiz != null;
 
   /* ---------- Language: Python where a page has it, with React examples left in React ---------- */
@@ -295,7 +299,7 @@
     side.querySelectorAll('.side__group').forEach((g) => g.remove());
     side.append(...TOC.map(([name, items]) => h('ul', { class: 'side__group' }, h('li', { class: 'side__name' }, name),
       items.map(([id, title]) => h('li', {}, h('a', { class: 'item', href: '#/' + id, 'aria-current': route === id ? 'page' : null }, title,
-        isDone(id) && h('span', { class: 'mark' }, 'Done')))))));
+        isDone(id) && h('span', { class: 'mark' }, score(id))))))));
   }
 
   function status(id) {

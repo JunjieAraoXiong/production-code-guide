@@ -41,7 +41,7 @@ async function takePayment({ orderId }, key) {
 
   lab: {
     title: 'Pay on a bad connection',
-    intro: 'Each press sends the same $25 payment to two simulated servers. Lose the reply, press Pay three times, and count the charges. Then press twice at once, with and without claiming the key first.',
+    intro: 'Each press sends the same $25 payment to two simulated servers. Lose the reply, press Pay three times, and count the charges. Set the network to deliver everything and press once more: the side with a key shows Paid, still with one charge. Then press twice at once, with and without claiming the key first.',
     mount(root, ui) {
       const PRICE = 25;
       const loss = ui.select('What the network does', [
@@ -159,14 +159,19 @@ const pay = async (order, key) => {
   const isNew = await payments.claim(key);
   if (!isNew) return payments.savedReply(key);
 
-  const result = await processor.charge(
-    order.total,
-    { key },
-  );
-  await payments.finish(key, result);
-  return result;
+  try {
+    const result = await processor.charge(
+      order.total,
+      { key },
+    );
+    await payments.finish(key, result);
+    return result;
+  } catch (err) {
+    await payments.release(key); // allow a retry
+    throw err;
+  }
 };`,
-      why: 'On the left, a retry after a timeout is a second charge. On the right, a repeat gets the first answer back, or a "still working" reply if the first try has not finished.',
+      why: 'On the left, a retry after a timeout is a second charge. On the right, a repeat gets the first answer back, or a "still working" reply if the first try has not finished. If the charge fails, the key is let go. Without that, every retry would be told to wait.',
     },
     {
       title: 'Create or update',

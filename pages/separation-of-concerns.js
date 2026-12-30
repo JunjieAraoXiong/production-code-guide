@@ -145,7 +145,7 @@ function ${name}() {
         const changed = (make) => {
           const old = new Map(make(before, screens));
           return make(after, screens).filter(([file, code]) => old.get(file) !== code)
-            .map(([file, code]) => ({ file, code, lines: newLines(old.get(file), code) }));
+            .map(([file, code]) => ({ file, code, unedited: old.get(file), lines: newLines(old.get(file), code) }));
         };
         const mixed = changed(mixedFiles);
         const layered = changed(layeredFiles);
@@ -190,8 +190,8 @@ function ${name}() {
 
         const side = (files) => {
           const at = Math.min(Math.max(edited, 1), files.length) - 1;
-          const { file, code, lines } = files[at];
-          const el = ui.code(code);
+          const { file, code, unedited, lines } = files[at];
+          const el = ui.code(edited ? code : unedited);
           if (edited) el.light(lines);
           const state = edited ? `edited, lines changed: ${lines.length}` : 'first to edit';
           return [`${file}, ${state}`, el];

@@ -48,7 +48,7 @@ function ProductSearch() {
 
   lab: {
     title: 'Count the calls',
-    intro: 'Type in the box, or let the lab type for you. Every key goes to three handlers. The calls are counted for real, and the time per call is simulated. Turn off the final call to see a throttle end on old text.',
+    intro: 'Each key could start a search. Plain searches on every key. A throttle searches at most once per wait. A debounce waits until you pause, then searches once. Press Type for me and compare the calls. Then turn off the final call and run it again: the throttle ends on old text. The time per call is simulated.',
     mount(root, ui) {
       const text = ui.text('Type a search', '', () => onKey());
       const wait = ui.range('Wait', { min: 50, max: 1000, step: 50, value: 300, unit: ' ms' }, reset);

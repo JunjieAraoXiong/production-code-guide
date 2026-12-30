@@ -24,7 +24,10 @@ export async function placeOrder(order, customer) {
   const feeCents = deliveryFee(order, customer);
   try {
     const receipt = await api.submit({ ...order, feeCents });
-    metrics.increment('order.placed', { free: feeCents === 0 });
+    metrics.increment('order.placed', {
+      free: feeCents === 0,
+      member: customer.isMember,
+    });
     return receipt;
   } catch (err) {
     metrics.increment('order.failed');
@@ -40,9 +43,9 @@ export const oldFees = { standard: FEE_CENTS };`,
       { title: 'Name what confused you', text: 'The old line said `if (o.t >= 5000)`, and you had to ask a colleague what 5000 meant. Give the number a name while you still remember being confused. The next person will not need to ask.', lines: [1, 2, 3], state: [['Time it took', '2 minutes'], ['Behaviour changed', 'no', 'ok']] },
       { title: 'Make your change easy to read', text: 'Now add the member rule. With clear names, a reviewer can check it against the request by reading one expression. Keep the tidying in its own commit, so your real change stands alone.', lines: [6, 7, 8], state: [['Commit 1', 'names only'], ['Commit 2', 'member rule']] },
       { title: 'Protect it with a test', text: 'You will forget this rule, and someone will rewrite this function. The test states the promise in one line and fails if anybody breaks it.', lines: [11, 12, 13, 14], state: [['Fee for a member', '0'], ['Test', 'passes', 'ok']] },
-      { title: 'Make failures findable', text: 'If an order fails, the counter shows that it is happening and the log shows which order. Throw the error again, because the page still has to tell the customer.', lines: [22, 23, 24, 25], state: [['Order id in the log', 'yes', 'ok'], ['Error hidden', 'no', 'ok']] },
-      { title: 'Come back a week later', text: 'Passing tests do not prove that members use this. Count orders with and without free delivery, then look. If `free` never shows up as true, the feature is broken or nobody knows about it.', lines: [20], state: [['Look again on', 'Friday', 'person'], ['Question', 'do members use it?', 'person']] },
-      { title: 'Give leftovers an end date', text: 'You could not remove the old table today, and that is fine. Say why it stays, what has to happen first, and which ticket tracks it. A bare "TODO: remove" would still be there in two years.', lines: [29, 30, 31], state: [['Ticket', 'SHOP-88'], ['Ends', '1 March', 'ok']] },
+      { title: 'Make failures findable', text: 'If an order fails, the counter shows that it is happening and the log shows which order. Throw the error again, because the page still has to tell the customer.', lines: [25, 26, 27, 28], state: [['Order id in the log', 'yes', 'ok'], ['Error hidden', 'no', 'ok']] },
+      { title: 'Come back a week later', text: 'Passing tests do not prove that members use this. Large orders are free for everyone, so count `free` and `member` together. If no member order shows up as free, the feature is broken or nobody knows about it.', lines: [20, 21, 22, 23], state: [['Look again on', 'Friday', 'person'], ['Question', 'do members use it?', 'person']] },
+      { title: 'Give leftovers an end date', text: 'You could not remove the old table today, and that is fine. Say why it stays, what has to happen first, and which ticket tracks it. A bare "TODO: remove" would still be there in two years.', lines: [32, 33, 34], state: [['Ticket', 'SHOP-88'], ['Ends', '1 March', 'ok']] },
     ],
   },
 
