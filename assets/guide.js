@@ -311,7 +311,10 @@
     return [
       h('header', { class: 'head' }, h('h1', {}, 'Production code, one step at a time'),
         h('p', {}, 'Each page takes one idea apart: step through the code, run it, compare two versions, then test yourself.'),
-        h('div', {}, h('a', { class: 'btn btn--primary', href: '#/' + nextUp[0] }, 'Go to ' + nextUp[1].toLowerCase()))),
+        h('div', {}, h('a', { class: 'btn btn--primary', href: '#/' + nextUp[0] }, 'Go to ' + nextUp[1].toLowerCase())),
+        h('p', { class: 'source' }, 'Made for personal study, and not affiliated with the author. All credit for the original guide goes to ',
+          h('a', { href: 'https://github.com/nikhilhuh/Production-Code-Docs', target: '_blank', rel: 'noopener' }, 'nikhilhuh'), ', who wrote ',
+          h('a', { href: 'https://production-code-docs.vercel.app/', target: '_blank', rel: 'noopener' }, 'Production Code'), '. The wording, code and simulators here are new.')),
       ...TOC.map(([name, items]) => h('section', { class: 'block' }, h('h2', {}, name),
         h('table', { class: 'table table--home' }, h('thead', {}, h('tr', {}, ['Page', 'The idea', 'Progress'].map((t) => h('th', { scope: 'col' }, t)))),
           h('tbody', {}, items.map(([id, title]) => h('tr', {}, h('td', {}, h('a', { href: '#/' + id }, title)), h('td', {}, pages[id] ? rich(pages[id].idea) : ''), h('td', {}, status(id)))))))),
@@ -320,7 +323,7 @@
 
   function screen(id, step) {
     const page = pages[id] && inLanguage(pages[id]);
-    const source = h('p', { class: 'source' }, 'Based on ', h('a', { href: SOURCE + id, target: '_blank', rel: 'noopener' }, 'the Production Code guide'), '.');
+    const source = h('p', { class: 'source' }, 'Based on ', h('a', { href: SOURCE + id, target: '_blank', rel: 'noopener' }, 'the Production Code guide'), ' by nikhilhuh. Made for personal study.');
     if (!page) return [h('header', { class: 'head' }, h('h1', {}, TITLES[id]), h('p', {}, 'This page did not load. Reload to try again, or read the original.'), source)];
     const at = ORDER.findIndex(([x]) => x === id);
     const lab = labBlock(page);

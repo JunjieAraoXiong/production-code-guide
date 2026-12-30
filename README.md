@@ -25,4 +25,8 @@ Open `index.html` in a browser. There is nothing to install or build.
 
 ## Credit
 
-The topics follow the [Production Code guide](https://production-code-docs.vercel.app/). The explanations, code and simulators here were written separately, with Claude Code, and each page links to its original.
+This is a personal study project. It is not affiliated with the original author and not for commercial use.
+
+All credit for the original guide goes to [nikhilhuh](https://github.com/nikhilhuh), who wrote [Production Code](https://production-code-docs.vercel.app/) ([source](https://github.com/nikhilhuh/Production-Code-Docs)). The topics and the example themes come from there. The explanations, code and simulators here were written separately, with Claude Code, and every page links to its original.
+
+If you are the author and want anything changed or taken down, please open an issue.

@@ -6,7 +6,7 @@ Guide.page({
     intro: 'An admin page lists orders with customer names. The table holds 50,000 orders. Follow one page load and count what it costs.',
     code: `
 async function listOrders({ after = 0, limit = 20 }) {
-  const size = Math.min(limit, 100);
+  const size = Math.max(1, Math.min(limit, 100));
   const found = await db.query(
     \`SELECT id, customer_id, total FROM orders
      WHERE id > ? ORDER BY id LIMIT ?\`,
@@ -32,7 +32,7 @@ async function listOrders({ after = 0, limit = 20 }) {
   };
 }`,
     steps: [
-      { title: 'Cap the page size', text: 'The caller can ask for a size, but never more than 100. Without the cap, one request with `limit=50000` loads the whole table.', lines: [2], state: [['Asked for', '20'], ['Allowed', '20', 'ok']] },
+      { title: 'Cap the page size', text: 'The caller can ask for a size, but never more than 100 or fewer than 1. Without the cap, `limit=50000` loads the whole table. Some databases read a negative limit as no limit at all.', lines: [2], state: [['Asked for', '20'], ['Allowed', '20', 'ok']] },
       { title: 'Read one page', text: 'The query starts after the last id you saw. The database uses the index on `id` to jump there, so page 2,000 costs the same as page 1. It asks for one extra row to learn if more exist.', lines: [3, 4, 5, 6, 7], state: [['Rows in the table', '50,000'], ['Rows read', '21', 'ok'], ['Queries so far', '1']] },
       { title: 'Collect the ids you need', text: 'Some customers have several orders on this page. A `Set` keeps each id once, so 20 orders need only 14 customers.', lines: [11], state: [['Orders on the page', '20'], ['Customer ids', '14']] },
       { title: 'Ask for them all at once', text: 'One query brings back all 14 customers. A query inside a loop would make 20 trips to the database, and most of the time would go on waiting. The driver turns the array into a list for `IN`.', lines: [12, 13, 14, 15], state: [['Queries so far', '2', 'ok'], ['With a loop', '21', 'bad']] },
@@ -184,7 +184,7 @@ async function getProducts() {
 }`,
       right: `
 async function getProducts(after = 0, limit = 20) {
-  const size = Math.min(limit, 100);
+  const size = Math.max(1, Math.min(limit, 100));
 
   return db.query(
     \`SELECT id, name, price FROM products
